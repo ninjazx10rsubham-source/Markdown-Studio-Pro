@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markdown Studio Pro</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">M↓</span>
+      <div>
+        <h1>Markdown Studio Pro</h1>
+        <p class="subtitle">Split-Pane Editor &amp; Exporter</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <select id="templateSelect" aria-label="Load template">
+        <option value="">Load Template...</option>
+        <option value="readme">GitHub README</option>
+        <option value="blog">Technical Blog Post</option>
+        <option value="notes">Sprint Meeting Notes</option>
+      </select>
+
+      <div class="view-switch" role="group" aria-label="View mode">
+        <button type="button" class="view-btn" data-view="editor">Editor</button>
+        <button type="button" class="view-btn active" data-view="split">Split</button>
+        <button type="button" class="view-btn" data-view="preview">Preview</button>
+      </div>
+
+      <button type="button" class="btn" id="copyHtmlBtn">Copy HTML</button>
+      <button type="button" class="btn" id="downloadMdBtn">Export .MD</button>
+      <button type="button" class="btn" id="downloadHtmlBtn">Export .HTML</button>
+      <button type="button" class="btn btn-primary" id="printPdfBtn">Print / PDF</button>
+    </div>
+  </header>
+
+  <nav class="format-bar" aria-label="Markdown formatting toolbar">
+    <button type="button" data-md="h1">H1</button>
+    <button type="button" data-md="h2">H2</button>
+    <button type="button" data-md="bold"><strong>B</strong></button>
+    <button type="button" data-md="italic"><em>I</em></button>
+    <button type="button" data-md="strike"><s>S</s></button>
+    <button type="button" data-md="code">Code</button>
+    <button type="button" data-md="codeblock">Code Block</button>
+    <button type="button" data-md="quote">Quote</button>
+    <button type="button" data-md="list">List</button>
+    <button type="button" data-md="task">Task</button>
+    <button type="button" data-md="link">Link</button>
+    <button type="button" data-md="table">Table</button>
+  </nav>
+
+  <main class="workspace view-split" id="workspace">
+    <section class="pane editor-pane">
+      <div class="pane-label">MARKDOWN INPUT</div>
+      <textarea id="editor" spellcheck="false" aria-label="Markdown input"></textarea>
+    </section>
+
+    <section class="pane preview-pane">
+      <div class="pane-label">LIVE PREVIEW</div>
+      <article class="preview-body" id="preview"></article>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <span id="statWords">0 words</span>
+    <span id="statChars">0 chars</span>
+    <span id="statLines">0 lines</span>
+    <span id="statReadTime">0 min read</span>
+    <span class="save-badge" id="saveStatus">Autosaved locally</span>
+  </footer>
+
+  <script defer src="app.js"></script>
+</body>
+</html>
